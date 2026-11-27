@@ -27,11 +27,9 @@ def courses(term = 0):
   auth       = AuthorizedUser()
   user       = auth.get_user()
   user_level = auth.user_level()
-  # Bind upload forms to the current authenticated session.
-  if (session.get('syllabus_upload_user') != auth.get_username() or
-      not session.get('syllabus_upload_token')):
-    session['syllabus_upload_user'] = auth.get_username()
-    session['syllabus_upload_token'] = token_hex(32)
+  upload_token = session.get('syllabus_upload')
+  if not upload_token or upload_token[0] != user.username:
+    session['syllabus_upload'] = [user.username, token_hex(32)]
   #CREATE TWO DEFAULT DICTIONARIES
 
 
@@ -93,6 +91,9 @@ def courses(term = 0):
 @app.route("/course-search", methods=["GET"])
 def course_search():
 
+
+  auth = AuthorizedUser()
+
   prefix  = request.args.get("prefix", "").strip()
   number  = request.args.get("number", "").strip()
   results = None
@@ -116,4 +117,8 @@ def course_search():
                       )
                       .order_by(Semesters.SEID.desc()))
           
-  return render_template("search.html", results=results, cfg=cfg)
+  return render_template("search.html",
+                          results     = results,
+                          cfg         = cfg,
+                          isAdmin     = auth.isAdmin
+                        )

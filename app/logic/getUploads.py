@@ -4,7 +4,6 @@ Purpose Of File: To hold all of the functions for app.courses
 import os
 
 from app.allImports import *
-from app.logic import databaseInterface
 
 class GetUploads():
   def __init__(self, file):
@@ -36,10 +35,9 @@ class GetUploads():
     app.logger.info("Upload file path: {0}".format(upload_file_path))
     return upload_file_path
 
-  def get_course_path(self,CID):
-    course_info = databaseInterface.get_course_info(CID)
+  def get_course_path(self, course_info):
     course_file_path       = (  "/"
-                                +  str(course_info.SEID.SEID)
+                                +  str(course_info.SEID_id)
                                 + "/"
                                 + str(course_info.PID.DID.name)
                                 + "/"
@@ -61,8 +59,7 @@ class GetUploads():
           pass
     return 0
 
-  def create_filename(self,CID, user_name):
-    course_info = databaseInterface.get_course_info(CID)
+  def create_filename(self, course_info, user_name):
     new_file_name          = (    'CID'
                                 + str(course_info.CID)
                                 + '-'

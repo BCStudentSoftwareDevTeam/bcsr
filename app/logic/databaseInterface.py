@@ -46,7 +46,7 @@ def grab_my_courses(username,SEID):
     return None
 
 def get_all_semesters():
-  semesters = Semesters.select()
+  semesters = Semesters.select().order_by(Semesters.SEID.desc())
   return semesters
 
 def get_division(DID):
@@ -80,12 +80,8 @@ def get_course_download_file_path(CID):
   return file_path
 
 def get_course_instructors(CID):
-  instructors_string = ''
-  instructors = UsersCourses.select().where(UsersCourses.CID == CID)
-  for instructor in instructors:
-    # print(instructor.username.username)
-    instructors_string += instructor.username.username
-  return instructors_string
+  instructors = UsersCourses.select(UsersCourses.username).where(UsersCourses.CID == CID)
+  return ''.join(username for (username,) in instructors.tuples())
 
 def get_non_admins():
   users = Users.select().where(Users.isAdmin == 0)

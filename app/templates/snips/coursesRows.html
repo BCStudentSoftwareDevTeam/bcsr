@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="/static/css/courses_form.css">
         {% if course.CID.filePath == None %}
-		 <tr style="height: 160px">
+		 <tr>
 	{% else %}
 		<tr>
 	{% endif %}
@@ -22,10 +22,11 @@
                 <td>
                   {% if course.CID.filePath == None %}
                     <div class="syllabus-upload-container">
-                      <form class="dropzone syllabus-upload" action="/uploads/{{course.CID.CID}}" method="post" enctype="multipart/form-data" style="min-height:150px" aria-label="Syllabus for {{course.CID.prefix}}-{{course.CID.number}}-{{course.CID.section}}">
-                        <input type="hidden" name="uploadToken" value="{{ session['syllabus_upload_token'] }}">
+                      <form class="dropzone syllabus-upload" action="{{ url_for('uploads', CID=course.CID.CID) }}" method="post" enctype="multipart/form-data" aria-label="Syllabus for {{course.CID.prefix}}-{{course.CID.number}}-{{course.CID.section}}">
+                        <button type="button" class="dz-message">Choose syllabus file</button>
+                        <input type="hidden" name="uploadToken" value="{{ session['syllabus_upload'][1] }}">
                       </form>
-                      <p class="syllabus-upload-message help-block" role="status" aria-live="polite"></p>
+                      <p class="syllabus-upload-message help-block" role="status"></p>
                       <button type="button" class="btn btn-default syllabus-submit" disabled>Submit syllabus</button>
                     </div>
                   {% else %}
@@ -33,7 +34,7 @@
 
                     <!--<button class="delete btn btn-danger" onclick"delete_syllabus({{course}})">Delete</button>-->
                     <form method = "POST" name = "form_delete" id = "form_delete_{{course.CID.CID}}" action = "/delete/{{course.CID.CID}}">
-                      <input id="form_btn" type="button" class="delete_button btn btn-danger" onclick="delete_syllabus(form_delete_{{course.CID.CID}})" value="Delete">
+                      <input id="form_btn" type="button" class="delete_button btn btn-danger" onclick="delete_syllabus(document.getElementById('form_delete_{{course.CID.CID}}'))" value="Delete">
                     </form>
                   {% endif %}
                 </td>
@@ -43,5 +44,11 @@
                   {% else %}
                     <p>{{course.CID.lastModified}}</p>
                   {% endif %}
+                </td>
+                <td>
+                  {{course.CID.PID.DID.name}}
+                </td>
+                <td>
+                  {{course.CID.PID.name}}
                 </td>
               </tr>

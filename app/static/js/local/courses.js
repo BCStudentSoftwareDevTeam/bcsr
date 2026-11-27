@@ -1,58 +1,52 @@
 /* global Dropzone */
-/* global bootbox  */
 Dropzone.autoDiscover = false;
 
 $(function() {
     $(".syllabus-upload").each(function() {
-        var form = this;
-        var container = $(form).parent();
-        var submitButton = container.find(".syllabus-submit");
+        var container = $(this).parent();
+        var submit = container.find(".syllabus-submit");
         var message = container.find(".syllabus-upload-message");
-        var uploader = new Dropzone(form, {
-            paramName: "file",
-            maxFilesize: 24, // MB
-            maxFiles: 1,
-            acceptedFiles: ".doc,.docx,.pdf,.txt, .zip",
-            dictDefaultMessage: "Upload your syllabus here",
-            uploadMultiple: false,
+        var uploader = new Dropzone(this, {
             autoProcessQueue: false,
+            maxFiles: 1,
+            maxFilesize: 24, // MB
+            acceptedFiles: ".doc,.docx,.pdf,.txt,.zip",
+            clickable: this.querySelector(".dz-message"),
             addRemoveLinks: true,
-            clickable: true,
-            init: function() {
-                var dropzone = this;
-
-                function updateSubmitButton() {
-                    submitButton.prop("disabled", dropzone.getQueuedFiles().length !== 1 ||
-                        dropzone.getUploadingFiles().length > 0);
-                }
-
-                dropzone.on("addedfiles", updateSubmitButton);
-                dropzone.on("removedfile", updateSubmitButton);
-                dropzone.on("processing", function() {
-                    submitButton.prop("disabled", true);
-                    message.text("Submitting syllabus...");
-                });
-                dropzone.on("error", function() {
-                    message.text("Submission failed. Remove the file and select it again to retry. Refresh the page if the syllabus was already submitted.");
-                    updateSubmitButton();
-                });
-                dropzone.on("success", function(file) {
-                    $(file.previewElement).find(".dz-remove").remove();
-                    dropzone.disable();
-                    submitButton.prop("disabled", true);
-                    message.text("Syllabus submitted. Refresh the page to view the updated course.");
-                });
+            dictRemoveFile: "Remove selection",
+            accept: function(file, done) {
+                done();
+                submit.prop("disabled", false);
+                message.text("File selected. Click Submit syllabus to upload.");
             }
         });
 
-        submitButton.on("click", function() {
-            if (uploader.getQueuedFiles().length === 1 &&
-                    uploader.getUploadingFiles().length === 0) {
-                uploader.processQueue();
+        uploader.on("removedfile", function() {
+            if (!uploader.getQueuedFiles().length) {
+                submit.prop("disabled", true);
+                message.empty();
             }
         });
-        $(form).on("submit", function(event) {
+        uploader.on("processing", function(file) {
+            submit.prop("disabled", true);
+            file.previewElement.querySelector(".dz-remove").remove();
+            message.text("Submitting syllabus…");
+        });
+        uploader.on("error", function(file, error, xhr) {
+            uploader.removeFile(file);
+            message.text(!xhr ? error : xhr.status === 409
+                ? "This course already has a syllabus. Refresh the page."
+                : "Upload failed. Select the file again to retry.");
+        });
+        uploader.on("success", function() {
+            uploader.disable();
+            message.text("Syllabus submitted. Refresh the page to view the updated course.");
+        });
+        $(this).on("submit", function(event) {
             event.preventDefault();
+        });
+        submit.on("click", function() {
+            uploader.processQueue();
         });
     });
 });
