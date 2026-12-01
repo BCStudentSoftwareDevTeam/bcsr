@@ -65,6 +65,48 @@ Contributors to this project are expected to:
   possible and disclose known vulnerabilities rather than shipping them
   silently (Principle 12).
 
+## AI Usage and Citation Expectations
+
+Generative AI tools (ChatGPT, Claude, Gemini, and Github Copilot) may be used as 
+assistive tools to support learning and development, provided their use aligns with 
+our commitment to honesty, attribution, competence and security (Principles 2, 3, 5, 6, and 12). AI is a tool 
+to help understand and augment your work--not a full substitute for your 
+own understanding and accountability.
+
+Acceptable Use of AI:
+
+Contributers may use AI tools to:
+- Brainstorm approaches, potential edge cases, and test scenarios
+- Explain any unfamiliar error messages, code structures, or existing code
+repository
+- Review code for potential bugs and errors, analyze issue descriptions for
+further explaination, draft ideas for testing instructions.
+
+Contributer Responsibilites and AI Citation:
+
+- Full Accountablility (Principles 5, 6, & 12): Contributers are 100% responsible
+for every line of code, test and documentation submitted to the repository. If you cannot 
+provide meaningful explainations or instructions to test your work, do not submit it.
+- Transparent Citation (Principles 2 & 3): Any meaningful AI contributions to your work must
+be disclosed in a Pull Request description (e.g., "AI was used in the process of this project
+to explain some parts of the code I didn't understand at first, such as"). You are also encouraged, 
+but not required, to name the specific AI used in your work ("Assisted by [Tool Name]").
+- Copyright and License Integrity (Principle 3): Do not copy and commit verbatim 
+AI-generated code from any AI tool. That's considered plagarism and violates copyright.
+- Data Privacy & Security (Principles 4 & 12): Never paste any private information such as credentials or 
+sensitive user/student data into external AI tools. Review any AI-assisted code for potential bugs or
+ security vulnerabilities before submitting a pull request. 
+
+Unacceptable Use of AI:
+
+- Submitting unreviewed, unverified, or poorly understood AI-generated code without vetting
+for bugs and potential security issues, putting the burden of debugging on other contributers and 
+repository maintainers.
+- Failing to disclose any AI use if it was a substantial part of any issue, 
+documentation, or pull request.
+- Using AI as a shortcut to complete an assignment, bypassing the core 
+learning principles of the class.
+
 ## Unacceptable Behavior
 
 - Discrimination or harassment of any kind, including on the basis of age,
