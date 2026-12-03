@@ -29,20 +29,20 @@
     <h2 class="panel-title">Upload Summary</h2>
   </div>
   <div class="panel-body">
-    <div class="row summary-row">
-      <div class="col-md-4 col-sm-12">
+    <div class="row">
+      <div class="col-md-4 col-sm-12 summary-item">
         <span class="summary-label">Uploaded File</span>
         <span class="summary-value">{{pending.filename}}</span>
       </div>
-      <div class="col-md-4 col-sm-6">
+      <div class="col-md-4 col-sm-6 summary-item">
         <span class="summary-label">Semester</span>
         <span class="summary-value">{{pending.termName}} {{pending.year}}{% if becomesActive %} <span class="summary-aside">(Becomes active term)</span>{% endif %}</span>
       </div>
-      <div class="col-md-2 col-sm-3 col-xs-6">
+      <div class="col-md-2 col-sm-3 col-xs-6 summary-item">
         <span class="summary-label">Total Rows</span>
         <span class="summary-value text-success">{{summary.total}}</span>
       </div>
-      <div class="col-md-2 col-sm-3 col-xs-6">
+      <div class="col-md-2 col-sm-3 col-xs-6 summary-item">
         <span class="summary-label">Rows with issues</span>
         <span class="summary-value {% if summary.issues %}text-danger{% endif %}">{{summary.issues}}</span>
       </div>
@@ -88,8 +88,10 @@
               </thead>
               <tbody>
                 {% for course in department.courses %}
-                  <tr class="{{'row-' ~ course.status if course.status != 'ok' else ''}}">
-                    <td>
+                  {% set cellClass = course.status ~ '-cell' if course.status != 'ok' else '' %}
+                  {% set accentClass = course.status ~ '-accent' if course.status != 'ok' else '' %}
+                  <tr>
+                    <td class="{{cellClass}} {{accentClass}}">
                       {% if course.status != 'ok' %}
                         {% set reasonText = (course.reason ~ '. This row will be skipped.') if course.status == 'duplicate' else (course.reason ~ '. This row will not be imported.') %}
                         <span class="reason-icon glyphicon {{'glyphicon-warning-sign' if course.status == 'duplicate' else 'glyphicon-remove-sign'}}"
@@ -98,12 +100,12 @@
                       {% endif %}
                       {{course.crn or '—'}}
                     </td>
-                    <td>{{course.prefix or '—'}}</td>
-                    <td>{{course.number or '—'}}</td>
-                    <td>{{course.section or '—'}}</td>
-                    <td>{{course.title or '—'}}</td>
-                    <td>{{course.crosslist or '—'}}</td>
-                    <td>
+                    <td class="{{cellClass}}">{{course.prefix or '—'}}</td>
+                    <td class="{{cellClass}}">{{course.number or '—'}}</td>
+                    <td class="{{cellClass}}">{{course.section or '—'}}</td>
+                    <td class="{{cellClass}}">{{course.title or '—'}}</td>
+                    <td class="{{cellClass}}">{{course.crosslist or '—'}}</td>
+                    <td class="{{cellClass}}">
                       {% for instructor in course.listed %}
                         <div>
                           {% if 'last' in instructor.missing or 'first' in instructor.missing %}
@@ -114,7 +116,7 @@
                         </div>
                       {% endfor %}
                     </td>
-                    <td>
+                    <td class="{{cellClass}}">
                       {% for instructor in course.listed %}
                         <div>
                           {% if 'username' in instructor.missing %}
@@ -127,8 +129,8 @@
                     </td>
                   </tr>
                   {% for warning in course.warnings %}
-                    <tr class="row-reason row-note">
-                      <td colspan="8"><span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span> {{warning}}.</td>
+                    <tr>
+                      <td colspan="8" class="note-cell"><span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span> {{warning}}.</td>
                     </tr>
                   {% endfor %}
                 {% endfor %}

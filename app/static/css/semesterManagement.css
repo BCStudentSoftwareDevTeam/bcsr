@@ -142,15 +142,15 @@
     color: #555;
 }
 
-/* Rows with issues: amber for duplicates, red for errors. The reason sits on a
-   line under the row, and the words Duplicate and Error say the same thing
-   as the color. */
-.import-table > tbody > tr.row-duplicate > td { background: #fcf3e1; color: #7a4a00; }
-.import-table > tbody > tr.row-error > td     { background: #fbe4e2; color: #8a1c14; }
-.import-table > tbody > tr.row-duplicate > td:first-child { box-shadow: inset 5px 0 0 #b26a00; }
-.import-table > tbody > tr.row-error > td:first-child     { box-shadow: inset 5px 0 0 #b3261e; }
-.import-table > tbody > tr.row-reason > td { border-top: 0; font-weight: 400; }
-.import-table > tbody > tr.row-note > td   { color: #7a4a00; background: transparent; }
+/* Cells in rows with issues: amber for duplicates, red for errors. The words
+   Duplicate and Error say the same thing as the color. */
+.duplicate-cell { background: #fcf3e1; color: #7a4a00; }
+.error-cell     { background: #fbe4e2; color: #8a1c14; }
+.duplicate-accent { box-shadow: inset 5px 0 0 #b26a00; }
+.error-accent     { box-shadow: inset 5px 0 0 #b3261e; }
+/* A warning on a line under its row. .import-table is needed to override
+   Bootstrap's cell border. */
+.import-table .note-cell { border-top: 0; color: #7a4a00; }
 .import-alert { margin-bottom: 15px; }
 .text-warning-dark { color: #a04a00; }
-.summary-row > div { margin-bottom: 8px; }
+.summary-item { margin-bottom: 8px; }

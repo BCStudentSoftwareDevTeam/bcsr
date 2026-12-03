@@ -107,19 +107,20 @@
                 </thead>
                 <tbody>
                   {% for course in department.courses %}
-                    <tr class="row-{{course.status}}">
-                      <td>{{course.crn or '—'}}</td>
-                      <td>{{course.prefix or '—'}}</td>
-                      <td>{{course.number or '—'}}</td>
-                      <td>{{course.title or '—'}}</td>
-                      <td>
+                    {% set cellClass = course.status ~ '-cell' %}
+                    <tr>
+                      <td class="{{cellClass}} {{course.status}}-accent">{{course.crn or '—'}}</td>
+                      <td class="{{cellClass}}">{{course.prefix or '—'}}</td>
+                      <td class="{{cellClass}}">{{course.number or '—'}}</td>
+                      <td class="{{cellClass}}">{{course.title or '—'}}</td>
+                      <td class="{{cellClass}}">
                         {% if course.status == 'duplicate' %}
                           <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span> <strong>Skipped (duplicate)</strong>
                         {% else %}
                           <span class="glyphicon glyphicon-remove-sign" aria-hidden="true"></span> <strong>Failed (error)</strong>
                         {% endif %}
                       </td>
-                      <td>{{course.reason}}.</td>
+                      <td class="{{cellClass}}">{{course.reason}}.</td>
                     </tr>
                   {% endfor %}
                 </tbody>

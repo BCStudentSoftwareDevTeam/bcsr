@@ -22,7 +22,7 @@ def uploadCourseList():
     year     = request.form.get('year', '')
     file     = request.files.get('courseList')
 
-    if not term.isdigit() or int(term) not in cfg['termInfo'] or year not in semester.get_years_list():
+    if term not in [str(key) for key in cfg['termInfo']] or year not in semester.get_years_list():
       flash("Choose a term and a year.", "danger")
       return redirect(url_for("semesterManagement"))
     if not file or file.filename == "":
@@ -51,14 +51,14 @@ def uploadCourseList():
 
     courseImport.validateRows(courses, courseImport.getPrefixMap())
     #A new upload replaces the one that was being reviewed
-    courseImport.discardPending(session.get(courseImport.SESSION_KEY))
-    session[courseImport.SESSION_KEY] = courseImport.savePending({'stage':    'review',
-                                                                   'seid':     seid,
-                                                                   'term':     term,
-                                                                   'termName': termName,
-                                                                   'year':     year,
-                                                                   'filename': file.filename,
-                                                                   'courses':  courses})
+    courseImport.discardPending(session.get("courseImportToken"))
+    session["courseImportToken"] = courseImport.savePending({'stage':    'review',
+                                                              'seid':     seid,
+                                                              'term':     term,
+                                                              'termName': termName,
+                                                              'year':     year,
+                                                              'filename': file.filename,
+                                                              'courses':  courses})
     return redirect(url_for("confirmCourseUpload"))
   else:
     abort(403)
