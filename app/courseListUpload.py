@@ -12,16 +12,6 @@ from app.logic.getSemesterManagement import GetSemesterManagement
 from app.logic import courseImport
 from app.logic import databaseInterface
 
-#The session only holds the token of the upload that is being reviewed
-SESSION_KEY = "courseImportToken"
-
-def getPending():
-  '''Purpose: Gets the upload the admin is working on, or None if there is
-  not one or it has expired.'''
-  token   = session.get(SESSION_KEY)
-  pending = courseImport.loadPending(token)
-  return token, pending
-
 @app.route("/admin/semesterManagement/upload", methods=["POST"])
 def uploadCourseList():
   page = "/" + request.url.split("/")[-1]
@@ -61,14 +51,14 @@ def uploadCourseList():
 
     courseImport.validateRows(courses, courseImport.getPrefixMap())
     #A new upload replaces the one that was being reviewed
-    courseImport.discardPending(session.get(SESSION_KEY))
-    session[SESSION_KEY] = courseImport.savePending({'stage':    'review',
-                                                      'seid':     seid,
-                                                      'term':     term,
-                                                      'termName': termName,
-                                                      'year':     year,
-                                                      'filename': file.filename,
-                                                      'courses':  courses})
+    courseImport.discardPending(session.get(courseImport.SESSION_KEY))
+    session[courseImport.SESSION_KEY] = courseImport.savePending({'stage':    'review',
+                                                                   'seid':     seid,
+                                                                   'term':     term,
+                                                                   'termName': termName,
+                                                                   'year':     year,
+                                                                   'filename': file.filename,
+                                                                   'courses':  courses})
     return redirect(url_for("confirmCourseUpload"))
   else:
     abort(403)
@@ -78,7 +68,7 @@ def confirmCourseUpload():
   page = "/" + request.url.split("/")[-1]
   authorizedUser = AuthorizedUser()
   if authorizedUser.isAdmin:
-    token, pending = getPending()
+    token, pending = courseImport.getPending()
     if pending is None:
       flash("Your upload has expired. Please upload the course list again.", "danger")
       return redirect(url_for("semesterManagement"))
@@ -129,7 +119,7 @@ def confirmCourseUpload():
 def courseImportResults():
   authorizedUser = AuthorizedUser()
   if authorizedUser.isAdmin:
-    token, pending = getPending()
+    token, pending = courseImport.getPending()
     if pending is None:
       return redirect(url_for("semesterManagement"))
     if pending['stage'] != 'imported':

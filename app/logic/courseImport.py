@@ -18,6 +18,7 @@ import re
 import tempfile
 import time
 import uuid
+from flask import session
 
 from app.allImports import *
 
@@ -276,6 +277,7 @@ def getProgramNames():
 # to everyone, so they are kept in the system temp folder. The session only holds
 # the random token that names the file.
 PENDING_MAX_AGE = 60 * 60 * 24   # seconds; older files are deleted
+SESSION_KEY     = "courseImportToken"
 
 def getPendingFolder():
   folder = os.path.join(tempfile.gettempdir(), 'bcsr_course_import')
@@ -318,6 +320,14 @@ def loadPending(token):
     return None
   with open(path) as pendingFile:
     return json.load(pendingFile)
+
+def getPending():
+  '''Purpose: Gets the upload the admin is working on. Must be called during
+  a request, because the token comes from the session.
+  @return {tuple} (token, data), where data is None if there is no upload or
+          it has expired'''
+  token = session.get(SESSION_KEY)
+  return token, loadPending(token)
 
 def discardPending(token):
   path = getPendingPath(token)
