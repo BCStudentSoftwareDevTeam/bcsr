@@ -67,59 +67,56 @@ Contributors to this project are expected to:
 
 ## AI Usage and Citation Expectations
 
-Generative AI tools (ChatGPT, Claude, Gemini, and Github Copilot) may be used as 
-assistive tools to support learning and development, provided their use aligns with 
-our commitment to honesty, attribution, competence and security (Principles 2, 3, 5, 6, and 12). AI is a tool 
-to help understand and augment your work--not a full substitute for your 
-own understanding and accountability.
+Any generative AI model (including, but not limited to Claude, ChatGPT, Google Gemini, 
+and GitHub Copilot) may be used as a tool to support learning and development, provided their 
+use aligns with our commitment to honesty, attribution, competence and security (Principles 2, 3, 4, 5, 6, and 12). 
+AI is a tool to help understand and augment your work--not a full substitute for 
+your own understanding and accountability.
 
 Acceptable Use of AI:
 
-Contributers may use AI tools to:
-- Brainstorm approaches, potential edge cases, and test scenarios
-- Explain any unfamiliar error messages, code structures, or existing code
-repository
-- Review code for potential bugs and errors, analyze issue descriptions for
-further explaination, draft ideas for testing instructions.
+Contributors may use AI tools to:
+- Brainstorming and Development: Brainstorm ideas or ways to approach a project, 
+identify potential edge cases, draft example code or abstractions
+- Code Comprehension: Explain any unfamiliar error messages, code structures, or existing code repositories
+- Code Review: Review code for potential bugs or other issues that could cause problems for the program 
+- Testing: Drafting test cases, generating realistic test data based on the issue, and spotting edge cases. 
+AI-Generated test cases and test data are not guaranteed to be accurate. Contributors must independently 
+review and verify them before use.
 
-Contributer Responsibilites and AI Citation:
+Contributor Responsibilities and AI Citation:
 
-- Full Accountablility (Principles 5, 6, & 12): Contributers are 100% responsible
-for every line of code, test and documentation submitted to the repository. If you cannot 
-provide meaningful explainations or instructions to test your work, do not submit it.
-- Transparent Citation (Principles 2 & 3): Any meaningful AI contributions to your work must
-be disclosed in a Pull Request description (e.g., "AI was used in the process of this project
-to explain some parts of the code I didn't understand at first, such as"). You are also encouraged, 
-but not required, to name the specific AI used in your work ("Assisted by [Tool Name]").
-- Copyright and License Integrity (Principle 3): Do not copy and commit verbatim 
-AI-generated code from any AI tool. That's considered plagarism and violates copyright.
-- Data Privacy & Security (Principles 4 & 12): Never paste any private information such as credentials or 
-sensitive user/student data into external AI tools. Review any AI-assisted code for potential bugs or
- security vulnerabilities before submitting a pull request. 
+- Full Accountability (Principles 5, 6, & 12): Contributors are fully responsible for every line of code, 
+test, and documentation submitted to the repository. If you cannot provide a satisfactory explanation to 
+show you understand the code, you shouldn’t submit it.
+- Transparent Citation (Principles 2 & 3): Any meaningful AI contributions to your work must be disclosed in a 
+pull request description but only when they substantially influence how the contributor approaches, implements, or 
+resolves the issue. This includes, but is not limited to AI-generated code, test cases, 
+documentation, or other suggestions made by the AI model. 
+- Copyright and License Integrity (Principle 3): Copying AI-generated code without proper disclosure 
+constitutes academic dishonesty (For example, using AI to generate a piece of test code, submitting it, 
+but failing to disclose that it was AI-generated). Some repository licenses allow reuse of their code, 
+but contributors must still provide appropriate attribution and comply with the original license’s requirements.
+- Data Privacy & Security (Principles 4 & 12): Never copy private or confidential information into an AI model, including, but not limited to:
+  - Passwords
+  - API keys
+  - Access tokens
+  - Confidential client project files and requirements.
+  - Sensitive student data (student ID number, education records, health records, medical records)
+  - Business logic (Tuition discounts, Application Scoring Rubrics, Donor Wealth, Endowment spending rules, etc.)
+  - Nonpublic internal information (Academic Transcripts, Disciplinary files, Admission files, etc.)
+Questions about confidentiality should be raised with the client and project maintainer before sharing with an external AI tool.
+
 
 Unacceptable Use of AI:
 
-- Submitting unreviewed, unverified, or poorly understood AI-generated code without vetting
-for bugs and potential security issues, putting the burden of debugging on other contributers and 
-repository maintainers.
-- Failing to disclose any AI use if it was a substantial part of any issue, 
-documentation, or pull request.
+- Submitting unreviewed, unverified, or poorly understood AI-generated code without 
+vetting for bugs and potential security issues, putting the burden of debugging on other contributors and repository maintainers.
+- Any submission of AI-generated code that’s deemed irrelevant to the requirements of the issue, 
+requested features, or current needs of the client.
 - Using AI as a shortcut to complete an assignment, bypassing the core 
 learning principles of the class.
 
-## Unacceptable Behavior
-
-- Discrimination or harassment of any kind, including on the basis of age,
-  disability, ethnicity, gender identity and expression, nationality, race,
-  religion, sex, or sexual orientation.
-- Plagiarizing code, documentation, or other work without attribution.
-- Accessing, altering, or attempting to access another person's accounts,
-  systems, or data without authorization — including this project's
-  database, credentials, or deployment environment.
-- Knowingly introducing security vulnerabilities, destructive code, or
-  deceptive/fabricated data into the project.
-- Dishonest conduct, such as misrepresenting the state of one's work,
-  falsifying test results, or misattributing contributions.
 
 ## Community Responsibilities
 
