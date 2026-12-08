@@ -98,11 +98,11 @@ def course_search():
   name    = request.args.get("name", "").strip()
   results = None
   if not prefix and not number and not name:
-      flash("Please enter a course prefix and number (e.g. CSC 226), or a course name.")
+      flash("Please enter a course prefix and number (e.g. CSC 226), or a course name.", "danger")
   elif not name and not prefix:
-      flash("Please enter a course prefix (e.g. CSC).")
+      flash("Please enter a course prefix (e.g. CSC).", "danger")
   elif not name and not number:
-      flash("Please enter a course number (e.g. 226).")
+      flash("Please enter a course number (e.g. 226).", "danger")
   else:
       query = (UsersCourses
                .select(UsersCourses, Courses, Semesters, Users)
