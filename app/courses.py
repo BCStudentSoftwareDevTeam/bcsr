@@ -98,7 +98,7 @@ def course_search():
   name    = request.args.get("name", "").strip()
   results = None
   if not prefix and not number and not name:
-      flash("Please enter a course prefix and number (e.g. CSC 226), or a course name.", "danger")
+      flash("Please enter a course prefix and number (e.g. CSC 226), or a course name.", "info")
   elif not name and not prefix:
       flash("Please enter a course prefix (e.g. CSC).", "danger")
   elif not name and not number:
@@ -123,6 +123,6 @@ def course_search():
                 if name and not prefix and not number:
                     flash("No courses found. Older courses may not have a name on record, try searching by prefix and number.")
                 else:
-                    flash("No courses found for that search. Please try a different prefix, number, or name.")
+                    flash("No courses found for that search. Please try a different prefix, number, or name.", "danger")
   return render_template("search.html", results=results, cfg=cfg, isAdmin=auth.isAdmin)
  

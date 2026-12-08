@@ -2,7 +2,7 @@
     {% if messages %}
         {% for category, message in messages %}
             {% set alert_class = category if category in ['success', 'info', 'warning', 'danger'] else 'success' %}
-            <div class="alert alert-{{ alert_class }}" role="alert">
+            <div class="alert alert-{{ alert_class }} flasher" role="alert">
                 {{ message }}
             </div>
         {% endfor %}
