@@ -13,7 +13,6 @@ from flask import request, render_template
 @app.route("/courses/<term>", methods = ["GET"]) #SET A DEFAULT APP ROUTE
 def courses(term = 0):
 
-  flash("Please enter a course prefix and number (e.g. CSC 226)", "info")
 
   if term == 0:
     # Gets the highest term id (201711, 201712, etc)
