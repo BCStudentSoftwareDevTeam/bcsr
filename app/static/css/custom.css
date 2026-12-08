@@ -78,44 +78,6 @@ a {
     box-sizing: border-box;
 }
 
-.deadline-create-form {
-    display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    column-gap: 15px;
-}
-
-.deadline-create-form .form-group {
-    margin-bottom: 0;
-}
-
-.deadline-description textarea,
-.deadline-date input {
-    height: 44px;
-}
-
-.deadline-description textarea {
-    min-height: 44px;
-}
-
-.deadline-submit {
-    padding-top: 32px;
-}
-
-@media (max-width: 767px) {
-    .deadline-create-form {
-        display: block;
-    }
-
-    .deadline-create-form .form-group {
-        margin-bottom: 15px;
-    }
-
-    .deadline-submit {
-        padding-top: 0;
-    }
-}
-
 .deadlineDisplay {
     overflow-wrap: anywhere;
 }
