@@ -73,9 +73,10 @@ use aligns with our commitment to honesty, attribution, competence and security 
 AI is a tool to help understand and augment your work--not a full substitute for 
 your own understanding and accountability.
 
-Acceptable Use of AI:
+## Acceptable Use of AI
 
-Contributors may use AI tools to:
+### Contributors may use AI tools to:
+
 - Brainstorming and Development: Brainstorm ideas or ways to approach a project, 
 identify potential edge cases, draft example code or abstractions
 - Code Comprehension: Explain any unfamiliar error messages, code structures, or existing code repositories
@@ -84,7 +85,7 @@ identify potential edge cases, draft example code or abstractions
 AI-Generated test cases and test data are not guaranteed to be accurate. Contributors must independently 
 review and verify them before use.
 
-Contributor Responsibilities and AI Citation:
+### Contributor Responsibilities and AI Citation:
 
 - Full Accountability (Principles 5, 6, & 12): Contributors are fully responsible for every line of code, 
 test, and documentation submitted to the repository. If you cannot provide a satisfactory explanation to 
@@ -108,7 +109,7 @@ but contributors must still provide appropriate attribution and comply with the 
 Questions about confidentiality should be raised with the client and project maintainer before sharing with an external AI tool.
 
 
-Unacceptable Use of AI:
+### Unacceptable Use of AI:
 
 - Submitting unreviewed, unverified, or poorly understood AI-generated code without 
 vetting for bugs and potential security issues, putting the burden of debugging on other contributors and repository maintainers.
