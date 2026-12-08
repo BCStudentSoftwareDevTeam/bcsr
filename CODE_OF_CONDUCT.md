@@ -109,7 +109,7 @@ but contributors must still provide appropriate attribution and comply with the 
 Questions about confidentiality should be raised with the client and project maintainer before sharing with an external AI tool.
 
 
-### Unacceptable Use of AI:
+## Unacceptable Use of AI:
 
 - Submitting unreviewed, unverified, or poorly understood AI-generated code without 
 vetting for bugs and potential security issues, putting the burden of debugging on other contributors and repository maintainers.
