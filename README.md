@@ -291,10 +291,9 @@ The terminal will display a local URL. Open that URL in your browser to access t
 
 ## Testing
 
-From the repository root, activate your virtual environment and run:
+From the repository root, first run `source setup.sh` to set up the environment and install dependencies, then run:
 
 ```bash
-python -m pip install -r requirements.txt
 tests/run_tests.sh         # all tests
 tests/run_tests.sh unit    # no MySQL required
 ```
