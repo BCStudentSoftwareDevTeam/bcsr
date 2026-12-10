@@ -1,60 +1,68 @@
-from app.allImports import *
-import os
-import datetime
-#IMPORT LOGIC FILES
+from datetime import datetime
+from hmac import compare_digest
+from pathlib import Path
+
+from flask import abort, redirect, render_template, request, session, url_for
+from peewee import DatabaseError
+
+from app.allImports import app, cfg, log
+from app.logic import databaseInterface
 from app.logic.getAuthUser import AuthorizedUser
 from app.logic.getUploads import GetUploads
-from app.logic import databaseInterface
-from app.models import *
+from app.models import Courses, UsersCourses, mainDB
 
-@app.route('/uploads/<CID>', methods=['POST'])
+
+@app.route('/uploads/<int:CID>', methods=['POST'])
 def uploads(CID):
-    auth       = AuthorizedUser()
-    user_name  = auth.get_username()
+    user = AuthorizedUser().get_user()
+    token_user, token = session.get('syllabus_upload', (None, ''))
+    submitted_token = request.form.get('uploadToken', '')
+    if token_user != user.username or not compare_digest(token.encode(), submitted_token.encode()):
+        abort(403)
+
     files = list(request.files.items(multi=True))
-    if len(files) != 1 or files[0][0] != 'file' or not files[0][1].filename:
-        return render_template("error.html",
-                               cfg=cfg,
-                               message="Select exactly one syllabus file to upload."), 400
+    if len(files) != 1 or files[0][0] != 'file':
+        abort(400)
     file = files[0][1]
-    getUploads  = GetUploads(file)
+    if Path(file.filename).suffix.lower() not in {'.doc', '.docx', '.pdf', '.txt', '.zip'}:
+        abort(400)
+    if file.stream.seek(0, 2) > 24 * 1024 * 1024:
+        abort(413)
+    file.stream.seek(0)
+
     try:
-        upload_path     = getUploads.get_upload_path()
-        #course_path is the map of where the syllabus should be in the upload folder
-        course_path     = getUploads.get_course_path(CID)
-        directory_path  = upload_path + course_path
-        #Make sure that the directories exist and creates it if it doesn't
-        result = getUploads.check_path_exist(directory_path)
-        #Now we rename the file to our create standard
-        instructors_string = databaseInterface.get_course_instructors(CID)
-        new_file_name   = getUploads.create_filename(CID, instructors_string)
-        complete_path   = (directory_path + new_file_name).replace(" ","")
-        #Save the File
-        file.save(complete_path)
-        if os.path.exists(complete_path):
-        	#Now we need to course_path with its new file name to the database
-        	database_path = (course_path+new_file_name).replace(" ","")
-        	update_course_path = Courses.update(filePath=database_path).where(Courses.CID==CID)
-        	update_course_path.execute()
-        	#Now we need to log the changes
-        	get_time = datetime.datetime.now()
-        	time_stamp = get_time.strftime("%Y-%m-%d %I:%M")
-        	last_modified_message = "Uploaded By {0} On {1}".format(user_name,str(time_stamp))
-        	# log in our log file
-        	message = "Uploads: {0} has been {1}".format(new_file_name, last_modified_message)
-        	page = "/uploads/{0}".format(CID)
-        	log.writer("INFO", page, message)
-        	#update the database to inform the users who uploaded the file
-        	update_last_modified  = Courses.update(lastModified=last_modified_message).where(Courses.CID==CID)
-        	update_last_modified.execute()
-        	return redirect(url_for("courses"))
-        else:
-            return render_template("error.html",
-                                   cfg     = cfg,
-                                   message = "An error occured during the upload process."), 500
-    except Exception as e:
-        app.logger.error("{0}".format(e))
-        return render_template("error.html",
-                              cfg                   = cfg,
-                              message               = "An error occured during the upload process."
-                            ), 500
+        # Serialize submissions for this course while saving the file and metadata.
+        with mainDB.atomic():
+            course = Courses.select().where(Courses.CID == CID).for_update().get_or_none()
+            if course is None:
+                abort(404)
+            if not (user.isAdmin or user.PID_id == course.PID_id or
+                    (user.DID_id is not None and user.DID_id == course.PID.DID_id) or
+                    UsersCourses.select().where(
+                        UsersCourses.username == user.username, UsersCourses.CID == CID).exists()):
+                abort(403)
+            if course.filePath is not None:
+                abort(409)
+
+            upload = GetUploads(file)
+            filename = upload.create_filename(course, databaseInterface.get_course_instructors(CID))
+            course.filePath = upload.get_course_path(course) + filename
+            destination = Path(upload.get_upload_path()) / course.filePath.lstrip('/')
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            course.lastModified = f'Uploaded By {user.username} On {datetime.now():%Y-%m-%d %H:%M}'
+            try:
+                file.save(destination)
+                course.save(only=[Courses.filePath, Courses.lastModified])
+            except (OSError, DatabaseError):
+                destination.unlink(missing_ok=True)
+                raise
+    except (OSError, DatabaseError):
+        app.logger.exception('Could not save syllabus for course %s', CID)
+        return render_template('error.html', cfg=cfg,
+                               message='An error occurred during the upload process.'), 500
+
+    try:
+        log.writer('INFO', f'/uploads/{CID}', f'Uploads: {filename} has been {course.lastModified}')
+    except OSError:
+        app.logger.exception('Could not log syllabus upload for course %s', CID)
+    return redirect(url_for('courses', term=course.SEID_id), code=303)

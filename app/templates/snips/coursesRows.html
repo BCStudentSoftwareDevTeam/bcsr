@@ -22,10 +22,12 @@
                 <td>
                   {% if course.CID.filePath == None %}
                     <div class="syllabus-upload-container">
-                      <form class="dropzone syllabus-upload" action="/uploads/{{course.CID.CID}}" method="post" enctype="multipart/form-data" style="min-height:150px" aria-label="Upload syllabus for {{course.CID.prefix}}-{{course.CID.number}}-{{course.CID.section}}">
+                      <form class="dropzone syllabus-upload" action="{{ url_for('uploads', CID=course.CID.CID) }}" method="post" enctype="multipart/form-data" aria-label="Syllabus for {{course.CID.prefix}}-{{course.CID.number}}-{{course.CID.section}}">
+                        <button type="button" class="dz-message">Choose syllabus file</button>
+                        <input type="hidden" name="uploadToken" value="{{ session['syllabus_upload'][1] }}">
                       </form>
-                      <p class="syllabus-upload-message help-block" role="status" aria-live="polite">Choose one file, then select Submit syllabus.</p>
-                      <button type="button" class="btn btn-default syllabus-upload-button" disabled>Submit syllabus</button>
+                      <p class="syllabus-upload-message help-block" role="status"></p>
+                      <button type="button" class="btn btn-default syllabus-submit" disabled>Submit syllabus</button>
                     </div>
                   {% else %}
                     <!-- Buttons -->
