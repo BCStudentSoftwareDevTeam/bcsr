@@ -26,8 +26,11 @@ $('#deleteDeadline').on('show.bs.modal', function (event) {
 });
 
 function autoResize(textarea) {
+    var maxHeight = 300;
     textarea.style.height = 'auto';
-    textarea.style.height = Math.min(textarea.scrollHeight, 300) + 'px';
+    var scrollHeight = textarea.scrollHeight;
+    textarea.style.height = Math.min(scrollHeight, maxHeight) + 'px';
+    textarea.style.overflowY = scrollHeight > maxHeight ? 'auto' : 'hidden';
 }
 
 $('#exampleTextarea, .deadlineEditTextarea').on('input', function() {

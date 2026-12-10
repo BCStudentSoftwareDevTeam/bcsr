@@ -80,7 +80,7 @@ a {
 #exampleTextarea,
 .deadlineEditTextarea {
     resize: none;
-    overflow-y: auto;
+    overflow-y: hidden;
     max-width: 100%;
     max-height: 300px;
     box-sizing: border-box;
