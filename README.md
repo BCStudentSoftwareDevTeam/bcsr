@@ -288,3 +288,14 @@ python3 app.py
 ```
 
 The terminal will display a local URL. Open that URL in your browser to access the application.
+
+## Testing
+
+From the repository root, first run `source setup.sh` to set up the environment and install dependencies, then run:
+
+```bash
+tests/run_tests.sh         # all tests
+tests/run_tests.sh unit    # no MySQL required
+```
+
+See [PR #174](https://github.com/BCStudentSoftwareDevTeam/bcsr/pull/174) for the optional MySQL fixture setup.
