@@ -12,6 +12,8 @@ from flask import request, render_template
 @app.route("/courses", methods = ["GET"]) #SET A DEFAULT APP ROUTE
 @app.route("/courses/<term>", methods = ["GET"]) #SET A DEFAULT APP ROUTE
 def courses(term = 0):
+
+
   if term == 0:
     # Gets the highest term id (201711, 201712, etc)
     currentSEID = databaseInterface.grab_current_semester()
@@ -95,11 +97,11 @@ def course_search():
   name    = request.args.get("name", "").strip()
   results = None
   if not prefix and not number and not name:
-      flash("Please enter a course prefix and number (e.g. CSC 226), or a course name.")
+      flash("Please enter a course prefix and number (e.g. CSC 226), or a course name.", "info")
   elif not name and not prefix:
-      flash("Please enter a course prefix (e.g. CSC).")
+      flash("Please enter a course prefix (e.g. CSC).", "danger")
   elif not name and not number:
-      flash("Please enter a course number (e.g. 226).")
+      flash("Please enter a course number (e.g. 226).", "danger")
   else:
       query = (UsersCourses
                .select(UsersCourses, Courses, Semesters, Users)
@@ -120,6 +122,6 @@ def course_search():
                 if name and not prefix and not number:
                     flash("No courses found. Older courses may not have a name on record, try searching by prefix and number.")
                 else:
-                    flash("No courses found for that search. Please try a different prefix, number, or name.")
+                    flash("No courses found for that search. Please try a different prefix, number, or name.", "danger")
   return render_template("search.html", results=results, cfg=cfg, isAdmin=auth.isAdmin)
  
